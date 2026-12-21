@@ -1,0 +1,10 @@
+<svg width="373" height="169" viewBox="0 0 373 169" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="373" height="169" fill="#1E88E5"/>
+<mask id="mask0_9217_46031" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="373" height="169">
+<rect width="373" height="169" rx="12" fill="#1E88E5"/>
+</mask>
+<g mask="url(#mask0_9217_46031)">
+<rect opacity="0.5" x="183.556" y="-123" width="207.113" height="211" rx="100" fill="#1565C0"/>
+<rect x="262.082" y="-81" width="207.113" height="211" rx="100" fill="#1565C0"/>
+</g>
+</svg>

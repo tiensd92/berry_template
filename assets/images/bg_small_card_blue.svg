@@ -1,0 +1,20 @@
+<svg width="373" height="75" viewBox="0 0 373 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="373" height="75" fill="#1E88E5"/>
+<mask id="mask0_9451_87123" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="373" height="75">
+<rect width="373" height="75" rx="12" fill="#1E88E5"/>
+</mask>
+<g mask="url(#mask0_9451_87123)">
+<rect x="287.085" y="-164" width="221.076" height="211" rx="100" fill="url(#paint0_linear_9451_87123)"/>
+<rect x="330.042" y="-22" width="221.076" height="211" rx="100" fill="url(#paint1_linear_9451_87123)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_9451_87123" x1="217.933" y1="-164" x2="387.63" y2="54.7517" gradientUnits="userSpaceOnUse">
+<stop stop-color="#90CAF9"/>
+<stop offset="1" stop-color="#90CAF9" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_9451_87123" x1="539.593" y1="-198" x2="350.207" y2="145.159" gradientUnits="userSpaceOnUse">
+<stop stop-color="#90CAF9"/>
+<stop offset="1" stop-color="#90CAF9" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
