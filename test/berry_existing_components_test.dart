@@ -181,4 +181,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Confirm'), findsOneWidget);
   });
+
+  testWidgets('BerryDialog.showDateRangePicker opens date range dialog', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        Builder(
+          builder: (ctx) => BerryButton.filled(
+            text: 'Pick',
+            onPressed: () => BerryDialog.showDateRangePicker(
+              ctx,
+              firstDate: DateTime(2025),
+              lastDate: DateTime(2027),
+              initialDateRange: BerryDateRange(
+                start: DateTime(2026, 1, 1),
+                end: DateTime(2026, 1, 7),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Pick'));
+    await tester.pumpAndSettle();
+    expect(find.byType(mui.DateRangePickerDialog), findsOneWidget);
+  });
 }
