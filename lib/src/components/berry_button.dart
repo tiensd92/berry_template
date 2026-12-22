@@ -251,9 +251,7 @@ class BerryButton extends StatelessWidget {
         overlayColor: overlayColor,
         disabledBackgroundColor: disableColor != null
             ? context.findColor(disableColor!)
-            : (isLoading
-                  ? bgColor.withValues(alpha: 0.7)
-                  : Colors.transparent),
+            : (isLoading ? bgColor.withValues(alpha: 0.7) : Colors.transparent),
         disabledForegroundColor: fgColor.withValues(alpha: 0.6),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius),

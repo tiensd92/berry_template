@@ -107,7 +107,10 @@ class _BerryDataTableState extends State<BerryDataTable> {
           dataRowMinHeight: widget.dataRowMinHeight ?? kMinInteractiveDimension,
           dataRowMaxHeight: widget.dataRowMaxHeight ?? double.infinity,
           border: TableBorder(
-            horizontalInside: BorderSide(color: context.colors.border, width: 1),
+            horizontalInside: BorderSide(
+              color: context.colors.border,
+              width: 1,
+            ),
             borderRadius: widget.borderRadius,
             bottom: BorderSide(color: context.colors.border, width: 1),
           ),

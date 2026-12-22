@@ -86,7 +86,12 @@ class BerryIcon extends StatelessWidget {
     Key? key,
     double? size = 18,
     BerryColor? color,
-  }) : this._material(Icons.arrow_drop_down, key: key, size: size, color: color);
+  }) : this._material(
+         Icons.arrow_drop_down,
+         key: key,
+         size: size,
+         color: color,
+       );
 
   const BerryIcon.showChart({Key? key, double? size = 18, BerryColor? color})
     : this._material(Icons.show_chart, key: key, size: size, color: color);

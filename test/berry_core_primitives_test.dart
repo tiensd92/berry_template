@@ -6,10 +6,8 @@ class _StaticPage extends Page<void> {
   const _StaticPage({required this.child});
 
   @override
-  Route<void> createRoute(BuildContext context) => PageRouteBuilder<void>(
-    settings: this,
-    pageBuilder: (_, _, _) => child,
-  );
+  Route<void> createRoute(BuildContext context) =>
+      PageRouteBuilder<void>(settings: this, pageBuilder: (_, _, _) => child);
 }
 
 class _TestRouterDelegate extends RouterDelegate<Object>

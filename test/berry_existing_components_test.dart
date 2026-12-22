@@ -69,20 +69,21 @@ void main() {
     },
   );
 
-  testWidgets('BerryChip clickable uses StadiumBorder even without border flag', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_wrap(BerryChip('Active', onTap: () {})));
-    final material = tester.widget<mui.Material>(
-      find
-          .descendant(
-            of: find.byType(BerryChip),
-            matching: find.byType(mui.Material),
-          )
-          .first,
-    );
-    expect(material.shape, isA<StadiumBorder>());
-  });
+  testWidgets(
+    'BerryChip clickable uses StadiumBorder even without border flag',
+    (tester) async {
+      await tester.pumpWidget(_wrap(BerryChip('Active', onTap: () {})));
+      final material = tester.widget<mui.Material>(
+        find
+            .descendant(
+              of: find.byType(BerryChip),
+              matching: find.byType(mui.Material),
+            )
+            .first,
+      );
+      expect(material.shape, isA<StadiumBorder>());
+    },
+  );
 
   testWidgets(
     'BerryButton suppresses taps when isLoading is true and renders all 4 variants',
@@ -124,39 +125,40 @@ void main() {
     },
   );
 
-  testWidgets('BerryMessage and BerrySmallCard.white adapt colors in Dark Mode', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      _wrap(
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const BerryMessage.error('Failed'),
-            BerrySmallCard.white(
-              label: 'Total',
-              content: '10',
-              icon: const SizedBox.square(dimension: 16),
-            ),
-          ],
+  testWidgets(
+    'BerryMessage and BerrySmallCard.white adapt colors in Dark Mode',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const BerryMessage.error('Failed'),
+              BerrySmallCard.white(
+                label: 'Total',
+                content: '10',
+                icon: const SizedBox.square(dimension: 16),
+              ),
+            ],
+          ),
+          dark: true,
         ),
-        dark: true,
-      ),
-    );
-    final msgContainer = tester.widget<Container>(
-      find
-          .descendant(
-            of: find.byType(BerryMessage),
-            matching: find.byType(Container),
-          )
-          .first,
-    );
-    final msgDecoration = msgContainer.decoration as BoxDecoration;
-    expect(msgDecoration.color, BerryColors.dark().errorBg);
+      );
+      final msgContainer = tester.widget<Container>(
+        find
+            .descendant(
+              of: find.byType(BerryMessage),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      final msgDecoration = msgContainer.decoration as BoxDecoration;
+      expect(msgDecoration.color, BerryColors.dark().errorBg);
 
-    final smallCardText = tester.widget<Text>(find.text('10'));
-    expect(smallCardText.style?.color, BerryColors.dark().textHeading);
-  });
+      final smallCardText = tester.widget<Text>(find.text('10'));
+      expect(smallCardText.style?.color, BerryColors.dark().textHeading);
+    },
+  );
 
   testWidgets('BerryDialog.show opens dialog widget cleanly', (tester) async {
     await tester.pumpWidget(

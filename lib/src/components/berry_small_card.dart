@@ -46,8 +46,7 @@ class BerrySmallCard extends StatelessWidget {
             )
           : Assets.images.bgSmallCardWhite.svg(fit: BoxFit.cover);
     } else {
-      effectiveBackground =
-          background ?? ColoredBox(color: colors.cardBg);
+      effectiveBackground = background ?? ColoredBox(color: colors.cardBg);
     }
 
     return ClipRRect(
