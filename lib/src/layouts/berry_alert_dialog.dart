@@ -35,6 +35,7 @@ class BerryAlertDialog<T> extends StatelessWidget {
     required String title,
     required String content,
     String? clearAction,
+    BerryColor confirmColor = BerryColor.primary,
   }) {
     return showDialog<bool>(
       context: context,
@@ -57,7 +58,7 @@ class BerryAlertDialog<T> extends StatelessWidget {
             ),
           ),
           BerryButton.filled(
-            backgroundColor: .primary,
+            backgroundColor: confirmColor,
             onPressed: () => Navigator.of(context).pop(true),
             child: BerryText(
               clearAction ?? 'Clear',

@@ -22,7 +22,7 @@ class BerryPagination extends StatelessWidget {
     required this.totalPages,
     required this.totalCount,
     this.pageSize = 20,
-    this.itemLabel = 'mangas',
+    this.itemLabel = 'items',
     this.onPageChanged,
     this.onPageSizeChanged,
     this.totalTextBuilder,
@@ -57,7 +57,12 @@ class BerryPagination extends StatelessWidget {
           ),
           iconSize: 10,
           underline: SizedBox.shrink(),
-          icon: Assets.icons.down.svg(color: context.colors.textCaption),
+          icon: Assets.icons.down.svg(
+            colorFilter: ColorFilter.mode(
+              context.colors.textCaption,
+              BlendMode.srcIn,
+            ),
+          ),
           items: pageOptions
               .map(
                 (e) => DropdownMenuItem<int>(
@@ -77,7 +82,7 @@ class BerryPagination extends StatelessWidget {
         ),
         SizedBox(width: 20),
         BerryText.bodySmMedium(
-          '$startItem-$endItem of $totalPages',
+          '$startItem-$endItem of $totalCount',
           color: .textPrimary,
         ),
         SizedBox(width: 10),
@@ -85,9 +90,12 @@ class BerryPagination extends StatelessWidget {
           size: 24,
           iconSize: 12,
           icon: Assets.icons.paginationLeft.svg(
-            color: currentPage <= 1
-                ? context.colors.textCaption
-                : context.colors.textSecondary,
+            colorFilter: ColorFilter.mode(
+              currentPage <= 1
+                  ? context.colors.textCaption
+                  : context.colors.textSecondary,
+              BlendMode.srcIn,
+            ),
           ),
           onPressed: currentPage <= 1
               ? null
@@ -98,9 +106,12 @@ class BerryPagination extends StatelessWidget {
           size: 24,
           iconSize: 12,
           icon: Assets.icons.paginationRight.svg(
-            color: currentPage >= totalPages
-                ? context.colors.textCaption
-                : context.colors.textSecondary,
+            colorFilter: ColorFilter.mode(
+              currentPage >= totalPages
+                  ? context.colors.textCaption
+                  : context.colors.textSecondary,
+              BlendMode.srcIn,
+            ),
           ),
           onPressed: currentPage >= totalPages
               ? null

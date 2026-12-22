@@ -10,6 +10,7 @@ class BerryIconButton extends StatelessWidget {
   final double size;
   final BerryColor? backgroundColor;
   final BerryColor? focusColor;
+  final String? tooltip;
 
   const BerryIconButton({
     super.key,
@@ -19,11 +20,12 @@ class BerryIconButton extends StatelessWidget {
     this.size = 32,
     this.focusColor,
     this.backgroundColor,
+    this.tooltip,
   });
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
+    final button = IconButton(
       onPressed: onPressed,
       constraints: BoxConstraints(maxHeight: size, maxWidth: size),
       icon: Center(
@@ -49,6 +51,12 @@ class BerryIconButton extends StatelessWidget {
               ),
             ),
     );
+
+    if (tooltip != null && tooltip!.isNotEmpty) {
+      return Tooltip(message: tooltip!, child: button);
+    }
+
+    return button;
   }
 
   factory BerryIconButton.add({

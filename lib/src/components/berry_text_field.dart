@@ -15,6 +15,9 @@ class BerryTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
   final void Function(String)? onFieldSubmitted;
+  final String? errorText;
+  final String? helperText;
+  final TextInputAction? textInputAction;
 
   const BerryTextField({
     super.key,
@@ -30,6 +33,9 @@ class BerryTextField extends StatelessWidget {
     this.onChanged,
     this.focusNode,
     this.onFieldSubmitted,
+    this.errorText,
+    this.helperText,
+    this.textInputAction,
   });
 
   InputBorder? _getBorder(Color? color) => OutlineInputBorder(
@@ -49,6 +55,7 @@ class BerryTextField extends StatelessWidget {
       keyboardType: keyboardType,
       focusNode: focusNode,
       onFieldSubmitted: onFieldSubmitted,
+      textInputAction: textInputAction,
       textAlignVertical: label == null
           ? TextAlignVertical.center
           : TextAlignVertical.bottom,
@@ -59,6 +66,8 @@ class BerryTextField extends StatelessWidget {
           .applyDefaults(Theme.of(context).inputDecorationTheme)
           .copyWith(
             hintText: hintText,
+            errorText: errorText,
+            helperText: helperText,
             hintStyle: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: colors.textCaption),

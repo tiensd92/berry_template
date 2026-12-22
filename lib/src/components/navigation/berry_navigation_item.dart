@@ -66,7 +66,7 @@ class _BerryNavigationItemState extends State<BerryNavigationItem> {
             RotatedBox(
               quarterTurns: widget.isActivated ? 0 : 2,
               child: AssetsExt.chevronRight(
-                MediaQuery.of(context).platformBrightness,
+                Theme.of(context).brightness,
               ).svg(width: 24, height: 24),
             ),
         ],

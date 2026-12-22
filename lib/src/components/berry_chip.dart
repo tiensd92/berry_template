@@ -48,10 +48,9 @@ class BerryChip extends StatelessWidget {
     if (onTap != null) {
       content = Material(
         color: bgColor,
-        //borderRadius: borderRadius,
         shape: border
             ? StadiumBorder(side: BorderSide(color: fgColor))
-            : CircleBorder(),
+            : const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,

@@ -10,43 +10,28 @@ enum BerryMessageVariant {
   warning,
   information;
 
-  Color get backgroundColor {
-    switch (this) {
-      case .error:
-        return BerryPalette.deepOrange50;
-      case .success:
-        return BerryPalette.greenA100;
-      case .warning:
-        return BerryPalette.amber50;
-      case .information:
-        return BerryPalette.blue50;
-    }
-  }
+  Color backgroundColor(BerryColors colors) => switch (this) {
+    .error => colors.errorBg,
+    .success => colors.successBg,
+    .warning => colors.warningBg,
+    .information => colors.infoBg,
+  };
 
-  Color get textColor {
-    switch (this) {
-      case .error:
-        return BerryPalette.deepOrange800;
-      case .success:
-        return BerryPalette.greenA700;
-      case .warning:
-        return BerryPalette.amber500;
-      case .information:
-        return BerryPalette.blue500;
-    }
-  }
+  Color textColor(BerryColors colors) => switch (this) {
+    .error => colors.errorFg,
+    .success => colors.successFg,
+    .warning => colors.warningFg,
+    .information => colors.infoFg,
+  };
 
-  Widget get icon {
-    switch (this) {
-      case .error:
-        return Assets.icons.error.svg();
-      case .success:
-        return Assets.icons.success.svg();
-      case .warning:
-        return Assets.icons.warning.svg();
-      case .information:
-        return Assets.icons.information.svg();
-    }
+  Widget icon(BerryColors colors) {
+    final tint = ColorFilter.mode(textColor(colors), BlendMode.srcIn);
+    return switch (this) {
+      .error => Assets.icons.error.svg(colorFilter: tint),
+      .success => Assets.icons.success.svg(colorFilter: tint),
+      .warning => Assets.icons.warning.svg(colorFilter: tint),
+      .information => Assets.icons.information.svg(colorFilter: tint),
+    };
   }
 }
 
@@ -67,21 +52,28 @@ class BerryMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final fg = variant.textColor(colors);
+
     return Container(
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: BerrySpacing.md,
+        vertical: BerrySpacing.sm,
+      ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: variant.backgroundColor,
+        borderRadius: BorderRadius.circular(BerryRadii.md),
+        color: variant.backgroundColor(colors),
+        border: Border.all(color: fg.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 4,
+        spacing: BerrySpacing.sm,
         children: [
-          variant.icon,
+          variant.icon(colors),
           Flexible(
             child: BerryText(
               message,
-              style: BerryTextStyles.bodySmRegular(color: variant.textColor),
+              style: BerryTextStyles.bodySmRegular(color: fg),
             ),
           ),
         ],
