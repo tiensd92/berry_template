@@ -62,6 +62,21 @@ class BerryText extends StatelessWidget {
     );
   }
 
+  factory BerryText.bodyMdRegular(
+    String text, {
+    Key? key,
+    BerryColor? color,
+    int? maxLines,
+  }) {
+    return BerryText(
+      text,
+      key: key,
+      style: BerryTextStyles.bodyMdRegular(),
+      color: color,
+      maxLines: maxLines,
+    );
+  }
+
   factory BerryText.bodyMdMedium(
     String text, {
     Key? key,
