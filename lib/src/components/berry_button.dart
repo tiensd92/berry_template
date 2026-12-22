@@ -94,8 +94,8 @@ class BerryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedColor = context.findColor(color) ?? Colors.blue;
-    final whiteColor = context.findColor(.white0) ?? Colors.white;
+    final resolvedColor = context.findColor(color);
+    final whiteColor = context.findColor(.white);
 
     final Color bgColor = switch (variant) {
       BerryButtonVariant.filled => resolvedColor,

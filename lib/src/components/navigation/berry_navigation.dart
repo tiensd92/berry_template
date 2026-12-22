@@ -23,7 +23,7 @@ class BerryNavigation<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: context.colors?.bgFrameBG,
+      color: context.colors.shellBg,
       alignment: Alignment.topCenter,
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 7),
       child: Column(

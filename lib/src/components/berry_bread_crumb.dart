@@ -49,11 +49,11 @@ class BerryBreadCrumb extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: context.colors?.bgCardBG,
+        color: context.colors.cardBg,
         borderRadius: BorderRadius.circular(12),
       ),
       padding: EdgeInsets.symmetric(vertical: 10.5, horizontal: 16),
-      child: context.isMobileScr
+      child: context.isMobile
           ? Column(
               crossAxisAlignment: .end,
               children: [

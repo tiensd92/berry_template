@@ -16,8 +16,8 @@ class BerryChip extends StatelessWidget {
   const BerryChip(
     this.text, {
     super.key,
-    this.color = .successA50,
-    this.textColor = .successA700,
+    this.color = .successBg,
+    this.textColor = .successFg,
     this.onTap,
     this.border = false,
     this.onClose,
@@ -49,16 +49,16 @@ class BerryChip extends StatelessWidget {
       content = Material(
         color: bgColor,
         //borderRadius: borderRadius,
-        shape: border && fgColor != null
+        shape: border
             ? StadiumBorder(side: BorderSide(color: fgColor))
             : CircleBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           borderRadius: borderRadius,
-          hoverColor: (fgColor ?? Colors.black).withValues(alpha: 0.2),
-          splashColor: (fgColor ?? Colors.black).withValues(alpha: 0.2),
-          highlightColor: (fgColor ?? Colors.black).withValues(alpha: 0.2),
+          hoverColor: fgColor.withValues(alpha: 0.2),
+          splashColor: fgColor.withValues(alpha: 0.2),
+          highlightColor: fgColor.withValues(alpha: 0.2),
           child: content,
         ),
       );
@@ -67,7 +67,7 @@ class BerryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: borderRadius,
-          border: border && fgColor != null ? Border.all(color: fgColor) : null,
+          border: border ? Border.all(color: fgColor) : null,
         ),
         child: content,
       );

@@ -1,11 +1,11 @@
 class RemConfig {
   static double figmaBaseSize = 16.0;
-  static double targetWebBaseSize = 20.0;
+  static double targetWebBaseSize = 16.0;
 }
 
 extension TypographyExtension on num {
   double get toRem {
-    double remRatio = this / RemConfig.figmaBaseSize;
+    final remRatio = this / RemConfig.figmaBaseSize;
     return remRatio * RemConfig.targetWebBaseSize;
   }
 

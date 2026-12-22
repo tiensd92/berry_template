@@ -91,7 +91,7 @@ class BerrySmallCard extends StatelessWidget {
       background: Assets.images.bgSmallCardBlue.svg(fit: .cover),
       label: label,
       bgColorIcon: .blue800,
-      labelColor: .white0,
+      labelColor: .white,
       contentColor: .blue50,
       nextIcon: onNext == null
           ? null
@@ -112,9 +112,9 @@ class BerrySmallCard extends StatelessWidget {
       icon: icon,
       background: Assets.images.bgSmallCardWhite.svg(fit: .cover),
       label: label,
-      bgColorIcon: .warningA500,
-      labelColor: .light800,
-      contentColor: .light500,
+      bgColorIcon: .warningFg,
+      labelColor: .textHeading,
+      contentColor: .textSecondary,
       nextIcon: onNext == null
           ? null
           : BerryIconButton.nextWhite(onPressed: onNext),

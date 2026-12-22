@@ -33,13 +33,13 @@ class BerryIconButton extends StatelessWidget {
       iconSize: size,
       focusColor: focusColor == null
           ? null
-          : context.findColor(focusColor!)?.withValues(alpha: .2),
+          : context.findColor(focusColor!).withValues(alpha: .2),
       hoverColor: focusColor == null
           ? null
-          : context.findColor(focusColor!)?.withValues(alpha: .2),
+          : context.findColor(focusColor!).withValues(alpha: .2),
       splashColor: focusColor == null
           ? null
-          : context.findColor(focusColor!)?.withValues(alpha: .2),
+          : context.findColor(focusColor!).withValues(alpha: .2),
       style: backgroundColor == null
           ? null
           : ButtonStyle(
@@ -76,7 +76,7 @@ class BerryIconButton extends StatelessWidget {
       key: key,
       iconSize: iconSize,
       size: size,
-      backgroundColor: .primary500,
+      backgroundColor: .primary,
     );
   }
 
@@ -88,7 +88,7 @@ class BerryIconButton extends StatelessWidget {
     BuildContext? context,
   }) {
     return BerryIconButton(
-      icon: Assets.icons.filter.svg(color: context?.colors?.textCaption),
+      icon: Assets.icons.filter.svg(color: context?.colors.textCaption),
       onPressed: onPressed,
       key: key,
       iconSize: iconSize,
@@ -108,7 +108,7 @@ class BerryIconButton extends StatelessWidget {
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      backgroundColor: .primary500,
+      backgroundColor: .primary,
     );
   }
 
@@ -124,7 +124,7 @@ class BerryIconButton extends StatelessWidget {
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary500,
+      focusColor: .secondary,
     );
   }
 
@@ -140,7 +140,7 @@ class BerryIconButton extends StatelessWidget {
       icon: Assets.icons.delete.svg(),
       iconSize: iconSize,
       size: size,
-      focusColor: .danger300,
+      focusColor: .errorFg,
     );
   }
 
@@ -156,7 +156,7 @@ class BerryIconButton extends StatelessWidget {
       icon: Assets.icons.view.svg(),
       iconSize: iconSize,
       size: size,
-      focusColor: .primary500,
+      focusColor: .primary,
     );
   }
 
@@ -172,7 +172,7 @@ class BerryIconButton extends StatelessWidget {
       icon: Assets.icons.home.svg(),
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary600,
+      focusColor: .secondaryAccent,
     );
   }
 
@@ -185,7 +185,7 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.arrowRight.svg(color: BerryColors.deepPurple600),
+      icon: Assets.icons.arrowRight.svg(color: BerryPalette.deepPurple600),
       iconSize: iconSize,
       size: size,
       backgroundColor: .deepPurple200,
@@ -202,7 +202,7 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.arrowRight.svg(color: BerryColors.blue600),
+      icon: Assets.icons.arrowRight.svg(color: BerryPalette.blue600),
       iconSize: iconSize,
       size: size,
       backgroundColor: .blue200,
@@ -219,11 +219,11 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.arrowRight.svg(color: BerryColors.light800),
+      icon: Assets.icons.arrowRight.svg(color: BerryPalette.slate900),
       iconSize: iconSize,
       size: size,
-      backgroundColor: .grey100,
-      focusColor: .grey100,
+      backgroundColor: .neutralBg,
+      focusColor: .neutralBg,
     );
   }
 
@@ -236,7 +236,7 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.down.svg(color: BerryColors.light500),
+      icon: Assets.icons.down.svg(color: BerryPalette.slate600),
       iconSize: iconSize,
       size: size,
     );
@@ -255,7 +255,7 @@ class BerryIconButton extends StatelessWidget {
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary500,
+      focusColor: .secondary,
     );
   }
 
@@ -268,11 +268,11 @@ class BerryIconButton extends StatelessWidget {
   }) {
     return BerryIconButton(
       key: key,
-      icon: Icon(Icons.list_alt, size: iconSize, color: BerryColors.primary500),
+      icon: Icon(Icons.list_alt, size: iconSize, color: BerryPalette.blue500),
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary500,
+      focusColor: .secondary,
     );
   }
 }

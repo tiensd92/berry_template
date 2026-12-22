@@ -57,8 +57,8 @@ class _BerryNavigationItemState extends State<BerryNavigationItem> {
                 fontSize: 14,
                 lineHeight: 20,
                 color: isHighlighted
-                    ? context.colors?.secondary600
-                    : context.colors?.textPrimary,
+                    ? context.colors.secondaryAccent
+                    : context.colors.textPrimary,
               ),
             ),
           ),
@@ -90,7 +90,7 @@ class _BerryNavigationItemState extends State<BerryNavigationItem> {
             child: Container(
               decoration: isHighlighted
                   ? BoxDecoration(
-                      color: context.colors?.secondry50,
+                      color: context.colors.secondaryLight,
                       borderRadius: BorderRadius.circular(12),
                     )
                   : null,

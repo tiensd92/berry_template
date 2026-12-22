@@ -57,7 +57,7 @@ class BerryMediumCard extends StatelessWidget {
                   spacing: 6,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    BerryText.h1Bold(content ?? '', color: .white0),
+                    BerryText.h1Bold(content ?? '', color: .white),
                     ?nextIcon,
                   ],
                 ),
@@ -117,7 +117,7 @@ class BerryMediumCard extends StatelessWidget {
       background: Assets.images.bgMediumCardBlue.svg(fit: .cover),
       label: label,
       bgColorIcon: .blue800,
-      contentColor: .white0,
+      contentColor: .white,
       actions: actions,
       nextIcon: onNext == null
           ? null

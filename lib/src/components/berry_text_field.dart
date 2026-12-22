@@ -54,17 +54,17 @@ class BerryTextField extends StatelessWidget {
           : TextAlignVertical.bottom,
       style: Theme.of(
         context,
-      ).textTheme.bodyMdMedium?.copyWith(color: colors?.textHeading),
+      ).textTheme.bodyMdMedium.copyWith(color: colors.textHeading),
       decoration: (const InputDecoration())
           .applyDefaults(Theme.of(context).inputDecorationTheme)
           .copyWith(
             hintText: hintText,
             hintStyle: Theme.of(
               context,
-            ).textTheme.bodySmall?.copyWith(color: colors?.textCaption),
+            ).textTheme.bodySmall?.copyWith(color: colors.textCaption),
             labelStyle: Theme.of(
               context,
-            ).textTheme.captionMedium?.copyWith(color: colors?.textSecondary),
+            ).textTheme.captionMedium.copyWith(color: colors.textSecondary),
             floatingLabelBehavior: FloatingLabelBehavior.always,
             suffixIcon: suffixIcon == null
                 ? null
@@ -84,12 +84,12 @@ class BerryTextField extends StatelessWidget {
               bottom: 14,
               top: label == null ? 14 : 34,
             ),
-            border: _getBorder(context.colors?.border),
-            errorBorder: _getBorder(context.colors?.border),
-            enabledBorder: _getBorder(context.colors?.border),
-            focusedBorder: _getBorder(BerryColors.primary500),
-            disabledBorder: _getBorder(context.colors?.border),
-            focusedErrorBorder: _getBorder(BerryColors.primary500),
+            border: _getBorder(colors.border),
+            errorBorder: _getBorder(colors.errorFg),
+            enabledBorder: _getBorder(colors.border),
+            focusedBorder: _getBorder(colors.primary),
+            disabledBorder: _getBorder(colors.border),
+            focusedErrorBorder: _getBorder(colors.errorFg),
           ),
     );
 
@@ -107,7 +107,7 @@ class BerryTextField extends StatelessWidget {
             label!,
             style: Theme.of(
               context,
-            ).textTheme.captionMedium?.copyWith(color: colors?.textSecondary),
+            ).textTheme.captionMedium.copyWith(color: colors.textSecondary),
           ),
         ),
       ],

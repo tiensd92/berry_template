@@ -50,14 +50,14 @@ class BerryPagination extends StatelessWidget {
           isExpanded: false,
           isDense: true,
           focusColor: Colors.transparent,
-          dropdownColor: context.colors?.bgBackground,
+          dropdownColor: context.colors.cardBg,
           padding: EdgeInsets.symmetric(horizontal: 10),
           style: BerryTextStyles.bodyMdMedium(
-            color: context.colors?.textCaption,
+            color: context.colors.textCaption,
           ),
           iconSize: 10,
           underline: SizedBox.shrink(),
-          icon: Assets.icons.down.svg(color: context.colors?.textCaption),
+          icon: Assets.icons.down.svg(color: context.colors.textCaption),
           items: pageOptions
               .map(
                 (e) => DropdownMenuItem<int>(
@@ -86,8 +86,8 @@ class BerryPagination extends StatelessWidget {
           iconSize: 12,
           icon: Assets.icons.paginationLeft.svg(
             color: currentPage <= 1
-                ? context.colors?.textCaption
-                : context.colors?.textSecondary,
+                ? context.colors.textCaption
+                : context.colors.textSecondary,
           ),
           onPressed: currentPage <= 1
               ? null
@@ -99,8 +99,8 @@ class BerryPagination extends StatelessWidget {
           iconSize: 12,
           icon: Assets.icons.paginationRight.svg(
             color: currentPage >= totalPages
-                ? context.colors?.textCaption
-                : context.colors?.textSecondary,
+                ? context.colors.textCaption
+                : context.colors.textSecondary,
           ),
           onPressed: currentPage >= totalPages
               ? null
@@ -109,7 +109,7 @@ class BerryPagination extends StatelessWidget {
       ],
     );
 
-    if (context.isMobileScr) {
+    if (context.isMobile) {
       return Column(
         crossAxisAlignment: .end,
         children: [

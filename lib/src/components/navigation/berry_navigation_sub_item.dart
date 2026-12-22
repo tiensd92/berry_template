@@ -36,7 +36,7 @@ class _BerryNavigationSubItemState extends State<BerryNavigationSubItem> {
           padding: EdgeInsets.only(top: 14, bottom: 14, left: 43),
           decoration: isHighlighted
               ? BoxDecoration(
-                  color: context.colors?.secondry50,
+                  color: context.colors.secondaryLight,
                   borderRadius: BorderRadius.circular(12),
                 )
               : null,
@@ -47,7 +47,7 @@ class _BerryNavigationSubItemState extends State<BerryNavigationSubItem> {
                 width: 8,
                 height: 8,
                 decoration: BoxDecoration(
-                  color: context.findColor(.secondary500),
+                  color: context.findColor(.secondary),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -58,8 +58,8 @@ class _BerryNavigationSubItemState extends State<BerryNavigationSubItem> {
                     fontSize: 14,
                     lineHeight: 20,
                     color: isHighlighted
-                        ? context.colors?.secondary600
-                        : context.colors?.textPrimary,
+                        ? context.colors.secondaryAccent
+                        : context.colors.textPrimary,
                   ),
                 ),
               ),

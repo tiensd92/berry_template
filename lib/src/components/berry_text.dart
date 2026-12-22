@@ -20,13 +20,16 @@ class BerryText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final color = colors?.find(this.color);
+    final resolvedColor = color == null
+        ? (style?.color ?? context.colors.textPrimary)
+        : context.findColor(color!);
 
     return Text(
       text,
       maxLines: maxLines,
-      style: color == null ? style : style?.copyWith(color: color),
+      style: (style ?? BerryTextStyles.bodyMdRegular()).copyWith(
+        color: resolvedColor,
+      ),
       textAlign: textAlign,
       overflow: maxLines != null ? .ellipsis : null,
     );

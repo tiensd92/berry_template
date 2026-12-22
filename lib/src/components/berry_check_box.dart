@@ -29,7 +29,7 @@ class BerryCheckBox extends StatelessWidget {
             height: 25,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: context.findColor(.blue50),
+              color: context.findColor(.primaryLight),
               borderRadius: BorderRadius.circular(6),
             ),
             child: value ? Assets.icons.checked.svg() : null,

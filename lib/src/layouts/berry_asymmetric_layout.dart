@@ -25,7 +25,7 @@ class BerryAsymmetricLayout extends StatelessWidget {
 
         if (!showRight) {
           return Container(
-            color: colors?.primary,
+            color: colors.primaryLight,
             alignment: Alignment.center,
             child: leftPart,
           );
@@ -34,7 +34,7 @@ class BerryAsymmetricLayout extends StatelessWidget {
         return Row(
           children: [
             Container(
-              color: colors?.primary,
+              color: colors.primaryLight,
               alignment: Alignment.center,
               child: leftPart,
             ),

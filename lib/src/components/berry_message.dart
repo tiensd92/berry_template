@@ -13,26 +13,26 @@ enum BerryMessageVariant {
   Color get backgroundColor {
     switch (this) {
       case .error:
-        return BerryColors.dangerA100;
+        return BerryPalette.deepOrange50;
       case .success:
-        return BerryColors.successA50;
+        return BerryPalette.greenA100;
       case .warning:
-        return BerryColors.warningA50;
+        return BerryPalette.amber50;
       case .information:
-        return BerryColors.blue50;
+        return BerryPalette.blue50;
     }
   }
 
   Color get textColor {
     switch (this) {
       case .error:
-        return BerryColors.dangerA300;
+        return BerryPalette.deepOrange800;
       case .success:
-        return BerryColors.successA700;
+        return BerryPalette.greenA700;
       case .warning:
-        return BerryColors.warningA500;
+        return BerryPalette.amber500;
       case .information:
-        return BerryColors.blue500;
+        return BerryPalette.blue500;
     }
   }
 

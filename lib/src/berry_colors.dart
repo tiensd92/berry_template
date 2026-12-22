@@ -1,60 +1,188 @@
 part of 'berry_theme.dart';
 
+/// Semantic theme color tokens adapting across Light and Dark modes.
 class BerryColors extends ThemeExtension<BerryColors> {
-  final Color? secondry50;
-  final Color? secondary600;
-  final Color? bgFrameBG;
-  final Color? bgBackground;
-  final Color? primary;
-  final Color? bgCardBG;
-  final Color? textSecondary;
-  final Color? bgTextboxBG;
-  final Color? textHeading;
-  final Color? textCaption;
-  final Color? textPrimary;
-  final Color? border;
+  final Color shellBg;
+  final Color canvasBg;
+  final Color cardBg;
+  final Color elevatedBg;
+  final Color inputBg;
+  final Color border;
 
-  static final Color secondary800 = Color(0xFF4527A0);
-  static final Color white0 = Color(0xFFFFFFFF);
-  static final Color blue500 = Color(0xFF2196F3);
-  static final Color deepPurple500 = Color(0xFF673AB7);
-  static final Color primary500 = Color(0xFF2196F3);
-  static final Color danger300 = Color(0xFFC62828);
-  static final Color blue50 = Color(0xFFE3F2FD);
-  static final Color dangerA100 = Color(0xFFFBE9E7);
-  static final Color dangerA300 = Color(0xFFD84315);
-  static final Color successA50 = Color(0xFFB9F6CA);
-  static final Color successA700 = Color(0xFF00C853);
-  static final Color warningA500 = Color(0xFFFFC107);
-  static final Color warningA50 = Color(0xFFFFF8E1);
-  static final Color grey100 = Color(0xFFF5F5F5);
-  static final Color grey600 = Color(0xFF757575);
-  static final Color deepPurple800 = Color(0xFF4527A0);
-  static final Color blue800 = Color(0xFF1565C0);
-  static final Color deepPurple50 = Color(0xFFEDE7F6);
-  static final Color light800 = Color(0xFF121926);
-  static final Color light500 = Color(0xFF4B5565);
-  static final Color deepPurple200 = Color(0xFFB39DDB);
-  static final Color deepPurple600 = Color(0xFF5E35B1);
-  static final Color blue600 = Color(0xFF1E88E5);
-  static final Color blue200 = Color(0xFF90CAF9);
-  static final Color grey500 = Color(0xFF9E9E9E);
-  static final Color secondary500 = Color(0xFF673AB7);
+  final Color primary;
+  final Color primaryLight;
+  final Color primaryDark;
+  final Color secondary;
+  final Color secondaryLight;
+  final Color secondaryAccent;
 
-  BerryColors({
-    this.secondry50,
-    this.secondary600,
-    this.bgFrameBG,
-    this.bgBackground,
-    this.primary,
-    this.bgCardBG,
-    this.textSecondary,
-    this.bgTextboxBG,
-    this.textHeading,
-    this.textCaption,
-    this.textPrimary,
-    this.border,
+  final Color textHeading;
+  final Color textPrimary;
+  final Color textSecondary;
+  final Color textCaption;
+  final Color onPrimary;
+
+  final Color successBg;
+  final Color successFg;
+  final Color warningBg;
+  final Color warningFg;
+  final Color errorBg;
+  final Color errorFg;
+  final Color infoBg;
+  final Color infoFg;
+  final Color neutralBg;
+  final Color neutralFg;
+
+  const BerryColors({
+    required this.shellBg,
+    required this.canvasBg,
+    required this.cardBg,
+    required this.elevatedBg,
+    required this.inputBg,
+    required this.border,
+    required this.primary,
+    required this.primaryLight,
+    required this.primaryDark,
+    required this.secondary,
+    required this.secondaryLight,
+    required this.secondaryAccent,
+    required this.textHeading,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.textCaption,
+    required this.onPrimary,
+    required this.successBg,
+    required this.successFg,
+    required this.warningBg,
+    required this.warningFg,
+    required this.errorBg,
+    required this.errorFg,
+    required this.infoBg,
+    required this.infoFg,
+    required this.neutralBg,
+    required this.neutralFg,
   });
+
+  factory BerryColors.light() => const BerryColors(
+    shellBg: BerryPalette.white,
+    canvasBg: BerryPalette.slate100,
+    cardBg: BerryPalette.white,
+    elevatedBg: BerryPalette.slate50,
+    inputBg: BerryPalette.slate50,
+    border: BerryPalette.slate200,
+    primary: BerryPalette.blue500,
+    primaryLight: BerryPalette.blue50,
+    primaryDark: BerryPalette.blue800,
+    secondary: BerryPalette.deepPurple500,
+    secondaryLight: BerryPalette.deepPurple50,
+    secondaryAccent: BerryPalette.deepPurple600,
+    textHeading: BerryPalette.slate900,
+    textPrimary: BerryPalette.slate700,
+    textSecondary: BerryPalette.slate600,
+    textCaption: BerryPalette.slate500,
+    onPrimary: BerryPalette.white,
+    successBg: BerryPalette.greenA100,
+    successFg: BerryPalette.greenA700,
+    warningBg: BerryPalette.amber50,
+    warningFg: BerryPalette.amber500,
+    errorBg: BerryPalette.deepOrange50,
+    errorFg: BerryPalette.deepOrange800,
+    infoBg: BerryPalette.blue50,
+    infoFg: BerryPalette.blue500,
+    neutralBg: BerryPalette.grey100,
+    neutralFg: BerryPalette.grey600,
+  );
+
+  factory BerryColors.dark() => const BerryColors(
+    shellBg: BerryPalette.darkShell,
+    canvasBg: BerryPalette.darkCanvas,
+    cardBg: BerryPalette.darkCard,
+    elevatedBg: BerryPalette.darkElevated,
+    inputBg: BerryPalette.darkCanvas,
+    border: BerryPalette.darkBorder,
+    primary: BerryPalette.blue500,
+    primaryLight: BerryPalette.darkElevated,
+    primaryDark: BerryPalette.blue200,
+    secondary: BerryPalette.deepPurple500,
+    secondaryLight: BerryPalette.darkElevated,
+    secondaryAccent: BerryPalette.deepPurpleAccent,
+    textHeading: BerryPalette.darkTextTitle,
+    textPrimary: BerryPalette.darkTextTitle,
+    textSecondary: BerryPalette.darkTextBody,
+    textCaption: BerryPalette.darkTextBody,
+    onPrimary: BerryPalette.white,
+    successBg: BerryPalette.darkSuccessBg,
+    successFg: BerryPalette.greenA200,
+    warningBg: BerryPalette.darkWarningBg,
+    warningFg: BerryPalette.amberA100,
+    errorBg: BerryPalette.darkErrorBg,
+    errorFg: BerryPalette.deepOrange200,
+    infoBg: BerryPalette.darkInfoBg,
+    infoFg: BerryPalette.blue200,
+    neutralBg: BerryPalette.darkElevated,
+    neutralFg: BerryPalette.darkTextBody,
+  );
+
+  @override
+  BerryColors copyWith({
+    Color? shellBg,
+    Color? canvasBg,
+    Color? cardBg,
+    Color? elevatedBg,
+    Color? inputBg,
+    Color? border,
+    Color? primary,
+    Color? primaryLight,
+    Color? primaryDark,
+    Color? secondary,
+    Color? secondaryLight,
+    Color? secondaryAccent,
+    Color? textHeading,
+    Color? textPrimary,
+    Color? textSecondary,
+    Color? textCaption,
+    Color? onPrimary,
+    Color? successBg,
+    Color? successFg,
+    Color? warningBg,
+    Color? warningFg,
+    Color? errorBg,
+    Color? errorFg,
+    Color? infoBg,
+    Color? infoFg,
+    Color? neutralBg,
+    Color? neutralFg,
+  }) {
+    return BerryColors(
+      shellBg: shellBg ?? this.shellBg,
+      canvasBg: canvasBg ?? this.canvasBg,
+      cardBg: cardBg ?? this.cardBg,
+      elevatedBg: elevatedBg ?? this.elevatedBg,
+      inputBg: inputBg ?? this.inputBg,
+      border: border ?? this.border,
+      primary: primary ?? this.primary,
+      primaryLight: primaryLight ?? this.primaryLight,
+      primaryDark: primaryDark ?? this.primaryDark,
+      secondary: secondary ?? this.secondary,
+      secondaryLight: secondaryLight ?? this.secondaryLight,
+      secondaryAccent: secondaryAccent ?? this.secondaryAccent,
+      textHeading: textHeading ?? this.textHeading,
+      textPrimary: textPrimary ?? this.textPrimary,
+      textSecondary: textSecondary ?? this.textSecondary,
+      textCaption: textCaption ?? this.textCaption,
+      onPrimary: onPrimary ?? this.onPrimary,
+      successBg: successBg ?? this.successBg,
+      successFg: successFg ?? this.successFg,
+      warningBg: warningBg ?? this.warningBg,
+      warningFg: warningFg ?? this.warningFg,
+      errorBg: errorBg ?? this.errorBg,
+      errorFg: errorFg ?? this.errorFg,
+      infoBg: infoBg ?? this.infoBg,
+      infoFg: infoFg ?? this.infoFg,
+      neutralBg: neutralBg ?? this.neutralBg,
+      neutralFg: neutralFg ?? this.neutralFg,
+    );
+  }
 
   @override
   BerryColors lerp(ThemeExtension<BerryColors>? other, double t) {
@@ -63,210 +191,131 @@ class BerryColors extends ThemeExtension<BerryColors> {
     }
 
     return BerryColors(
-      secondry50: Color.lerp(secondry50, other.secondry50, t),
-      secondary600: Color.lerp(secondary600, other.secondary600, t),
-      bgFrameBG: Color.lerp(bgFrameBG, other.bgFrameBG, t),
-      bgBackground: Color.lerp(bgBackground, other.bgBackground, t),
-      primary: Color.lerp(primary, other.primary, t),
-      bgCardBG: Color.lerp(bgCardBG, other.bgCardBG, t),
-      textSecondary: Color.lerp(textSecondary, other.textSecondary, t),
-      bgTextboxBG: Color.lerp(bgTextboxBG, other.bgTextboxBG, t),
-      textHeading: Color.lerp(textHeading, other.textHeading, t),
-      textCaption: Color.lerp(textCaption, other.textCaption, t),
-      textPrimary: Color.lerp(textPrimary, other.textPrimary, t),
-      border: Color.lerp(border, other.border, t),
+      shellBg: Color.lerp(shellBg, other.shellBg, t) ?? shellBg,
+      canvasBg: Color.lerp(canvasBg, other.canvasBg, t) ?? canvasBg,
+      cardBg: Color.lerp(cardBg, other.cardBg, t) ?? cardBg,
+      elevatedBg: Color.lerp(elevatedBg, other.elevatedBg, t) ?? elevatedBg,
+      inputBg: Color.lerp(inputBg, other.inputBg, t) ?? inputBg,
+      border: Color.lerp(border, other.border, t) ?? border,
+      primary: Color.lerp(primary, other.primary, t) ?? primary,
+      primaryLight:
+          Color.lerp(primaryLight, other.primaryLight, t) ?? primaryLight,
+      primaryDark: Color.lerp(primaryDark, other.primaryDark, t) ?? primaryDark,
+      secondary: Color.lerp(secondary, other.secondary, t) ?? secondary,
+      secondaryLight:
+          Color.lerp(secondaryLight, other.secondaryLight, t) ?? secondaryLight,
+      secondaryAccent:
+          Color.lerp(secondaryAccent, other.secondaryAccent, t) ??
+          secondaryAccent,
+      textHeading: Color.lerp(textHeading, other.textHeading, t) ?? textHeading,
+      textPrimary: Color.lerp(textPrimary, other.textPrimary, t) ?? textPrimary,
+      textSecondary:
+          Color.lerp(textSecondary, other.textSecondary, t) ?? textSecondary,
+      textCaption: Color.lerp(textCaption, other.textCaption, t) ?? textCaption,
+      onPrimary: Color.lerp(onPrimary, other.onPrimary, t) ?? onPrimary,
+      successBg: Color.lerp(successBg, other.successBg, t) ?? successBg,
+      successFg: Color.lerp(successFg, other.successFg, t) ?? successFg,
+      warningBg: Color.lerp(warningBg, other.warningBg, t) ?? warningBg,
+      warningFg: Color.lerp(warningFg, other.warningFg, t) ?? warningFg,
+      errorBg: Color.lerp(errorBg, other.errorBg, t) ?? errorBg,
+      errorFg: Color.lerp(errorFg, other.errorFg, t) ?? errorFg,
+      infoBg: Color.lerp(infoBg, other.infoBg, t) ?? infoBg,
+      infoFg: Color.lerp(infoFg, other.infoFg, t) ?? infoFg,
+      neutralBg: Color.lerp(neutralBg, other.neutralBg, t) ?? neutralBg,
+      neutralFg: Color.lerp(neutralFg, other.neutralFg, t) ?? neutralFg,
     );
   }
 
-  @override
-  ThemeExtension<BerryColors> copyWith({
-    Color? secondry50,
-    Color? secondary600,
-    Color? bgFrameBG,
-    Color? bgBackground,
-    Color? primary,
-    Color? bgCardBG,
-    Color? textSecondary,
-    Color? bgTextboxBG,
-    Color? textHeading,
-    Color? textCaption,
-    Color? secondary500,
-    Color? textPrimary,
-    Color? deepPurple500,
-    Color? border,
-  }) {
-    return BerryColors(
-      secondry50: secondry50 ?? this.secondry50,
-      secondary600: secondary600 ?? this.secondary600,
-      bgFrameBG: bgFrameBG ?? this.bgFrameBG,
-      bgBackground: bgBackground ?? this.bgBackground,
-      primary: primary ?? this.primary,
-      bgCardBG: bgCardBG ?? this.bgCardBG,
-      textSecondary: textSecondary ?? this.textSecondary,
-      bgTextboxBG: bgTextboxBG ?? this.bgTextboxBG,
-      textHeading: textHeading ?? this.textHeading,
-      textCaption: textCaption ?? this.textCaption,
-      textPrimary: textPrimary ?? this.textPrimary,
-      border: border ?? this.border,
-    );
-  }
-
-  factory BerryColors.light() => BerryColors(
-    secondry50: Color(0xFFEDE7F6),
-    secondary600: Color(0xFF5E35B1),
-    bgFrameBG: Color(0xFFFFFFFF),
-    bgBackground: Color(0xFFEEF2F6),
-    primary: Color(0xFFE3F2FD),
-    bgCardBG: Color(0xFFFFFFFF),
-    textSecondary: Color(0xFF4B5565),
-    bgTextboxBG: Color(0xFFF8FAFC),
-    textHeading: Color(0xFF121926),
-    textCaption: Color(0xFF697586),
-    textPrimary: Color(0xFF364152),
-    border: Color(0x33E3E8EF),
-  );
-
-  factory BerryColors.dark() => BerryColors(
-    secondry50: Color(0xFF29314F),
-    secondary600: Color(0xFF651FFF),
-    bgFrameBG: Color(0xFF111936),
-    bgBackground: Color(0xFF1A223F),
-    primary: Color(0xFF29314F),
-    bgCardBG: Color(0xFF212946),
-    textSecondary: Color(0xFFBDC8F0),
-    bgTextboxBG: Color(0xFF1A223F),
-    textHeading: Color(0xFFD7DCEC),
-    textCaption: Color(0xFFBDC8F0),
-    textPrimary: Color(0xFFD7DCEC),
-    border: Color(0x33BDC8F0),
-  );
-
-  Color? find(BerryColor? color) {
-    if (color == null) return null;
-    switch (color) {
-      case .secondry50:
-        return secondry50;
-      case .secondary600:
-        return secondary600;
-      case .bgFrameBG:
-        return bgFrameBG;
-      case .bgBackground:
-        return bgBackground;
-      case .primary:
-        return primary;
-      case .bgCardBG:
-        return bgCardBG;
-      case .secondary800:
-        return secondary800;
-      case .textSecondary:
-        return textSecondary;
-      case .bgTextboxBG:
-        return bgTextboxBG;
-      case .textHeading:
-        return textHeading;
-      case .textCaption:
-        return textCaption;
-      case .secondary500:
-        return secondary500;
-      case .white0:
-        return white0;
-      case .blue500:
-        return blue500;
-      case .textPrimary:
-        return textPrimary;
-      case .deepPurple500:
-        return deepPurple500;
-      case .border:
-        return border;
-      case .primary500:
-        return primary500;
-      case .danger300:
-        return danger300;
-      case .blue50:
-        return blue50;
-      case .dangerA100:
-        return dangerA100;
-      case .dangerA300:
-        return dangerA300;
-      case .successA50:
-        return successA50;
-      case .successA700:
-        return successA700;
-      case .warningA50:
-        return warningA50;
-      case .warningA500:
-        return warningA500;
-      case .grey100:
-        return grey100;
-      case .grey600:
-        return grey600;
-      case .deepPurple800:
-        return deepPurple800;
-      case .blue800:
-        return blue800;
-      case .deepPurple50:
-        return deepPurple50;
-      case .light800:
-        return light800;
-      case .light500:
-        return light500;
-      case .deepPurple200:
-        return deepPurple200;
-      case .blue600:
-        return blue600;
-      case .blue200:
-        return blue200;
-      case .deepPurple600:
-        return deepPurple600;
-      case .grey500:
-        return grey500;
-    }
+  Color find(BerryColor color) {
+    return switch (color) {
+      .shellBg => shellBg,
+      .canvasBg => canvasBg,
+      .cardBg => cardBg,
+      .elevatedBg => elevatedBg,
+      .inputBg => inputBg,
+      .border => border,
+      .primary => primary,
+      .primaryLight => primaryLight,
+      .primaryDark => primaryDark,
+      .secondary => secondary,
+      .secondaryLight => secondaryLight,
+      .secondaryAccent => secondaryAccent,
+      .textHeading => textHeading,
+      .textPrimary => textPrimary,
+      .textSecondary => textSecondary,
+      .textCaption => textCaption,
+      .onPrimary => onPrimary,
+      .successBg => successBg,
+      .successFg => successFg,
+      .warningBg => warningBg,
+      .warningFg => warningFg,
+      .errorBg => errorBg,
+      .errorFg => errorFg,
+      .infoBg => infoBg,
+      .infoFg => infoFg,
+      .neutralBg => neutralBg,
+      .neutralFg => neutralFg,
+      .white => BerryPalette.white,
+      .blue50 => BerryPalette.blue50,
+      .blue200 => BerryPalette.blue200,
+      .blue500 => BerryPalette.blue500,
+      .blue600 => BerryPalette.blue600,
+      .blue800 => BerryPalette.blue800,
+      .deepPurple50 => BerryPalette.deepPurple50,
+      .deepPurple200 => BerryPalette.deepPurple200,
+      .deepPurple500 => BerryPalette.deepPurple500,
+      .deepPurple600 => BerryPalette.deepPurple600,
+      .deepPurple800 => BerryPalette.deepPurple800,
+    };
   }
 }
 
 extension BerryColorsExt on BuildContext {
-  BerryColors? get colors => Theme.of(this).extension<BerryColors>();
+  BerryColors get colors =>
+      Theme.of(this).extension<BerryColors>() ?? BerryColors.light();
 
-  Color? findColor(BerryColor color) => colors?.find(color);
+  Color color(BerryColor token) => colors.find(token);
+
+  Color findColor(BerryColor token) => colors.find(token);
 }
 
 enum BerryColor {
-  secondry50,
-  secondary600,
-  bgFrameBG,
-  bgBackground,
-  primary,
-  bgCardBG,
-  secondary800,
-  textSecondary,
-  bgTextboxBG,
-  textHeading,
-  textCaption,
-  secondary500,
-  white0,
-  blue500,
-  textPrimary,
-  deepPurple50,
-  deepPurple500,
+  shellBg,
+  canvasBg,
+  cardBg,
+  elevatedBg,
+  inputBg,
   border,
-  primary500,
-  danger300,
+  primary,
+  primaryLight,
+  primaryDark,
+  secondary,
+  secondaryLight,
+  secondaryAccent,
+  textHeading,
+  textPrimary,
+  textSecondary,
+  textCaption,
+  onPrimary,
+  successBg,
+  successFg,
+  warningBg,
+  warningFg,
+  errorBg,
+  errorFg,
+  infoBg,
+  infoFg,
+  neutralBg,
+  neutralFg,
+  white,
   blue50,
-  dangerA100,
-  dangerA300,
-  successA50,
-  successA700,
-  warningA50,
-  warningA500,
-  grey100,
-  grey600,
-  deepPurple800,
-  blue800,
-  light800,
-  light500,
-  deepPurple200,
-  deepPurple600,
-  blue600,
   blue200,
-  grey500,
+  blue500,
+  blue600,
+  blue800,
+  deepPurple50,
+  deepPurple200,
+  deepPurple500,
+  deepPurple600,
+  deepPurple800,
 }

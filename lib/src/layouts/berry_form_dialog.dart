@@ -26,10 +26,10 @@ class BerryFormDialog<T> extends StatelessWidget {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       insetPadding: EdgeInsets.all(40),
-      backgroundColor: context.colors?.bgBackground,
+      backgroundColor: context.colors.cardBg,
       title: BerryText(
         title,
-        style: BerryTextStyles.bodyLgMedium(color: context.colors?.textHeading),
+        style: BerryTextStyles.bodyLgMedium(color: context.colors.textHeading),
       ),
       content: SizedBox(
         width: width,
@@ -71,20 +71,20 @@ class BerryFormDialog<T> extends StatelessWidget {
         content: content,
         actions: (context) => [
           BerryButton.text(
-            backgroundColor: .danger300,
+            backgroundColor: .errorFg,
             onPressed: () => Navigator.of(context).pop(),
             child: BerryText(
               'Cancel',
-              color: .danger300,
+              color: .errorFg,
               style: BerryTextStyles.bodyMdMedium(),
             ),
           ),
           BerryButton.filled(
-            backgroundColor: .blue500,
+            backgroundColor: .primary,
             onPressed: () => okAction?.call(context),
             child: BerryText(
               okActionText ?? 'Ok',
-              color: .white0,
+              color: .white,
               style: BerryTextStyles.bodyMdMedium(),
             ),
           ),

@@ -37,7 +37,7 @@ class BerryAutoComplete<T extends Object> extends StatelessWidget {
               onSelected.call(values[index]);
             },
             child: Container(
-              color: context.colors?.bgTextboxBG,
+              color: context.colors.inputBg,
               padding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
               child:
                   optionViewDisplayBuilder?.call(values[index]) ??
