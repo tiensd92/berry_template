@@ -1,4 +1,5 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' as mui;
+import 'package:flutter/widgets.dart';
 
 class BerryDateRange {
   final DateTime start;
@@ -13,7 +14,7 @@ abstract final class BerryDialog {
     required WidgetBuilder builder,
     bool barrierDismissible = true,
   }) {
-    return showDialog<T>(
+    return mui.showDialog<T>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: builder,
@@ -26,13 +27,13 @@ abstract final class BerryDialog {
     required DateTime lastDate,
     BerryDateRange? initialDateRange,
   }) async {
-    final picked = await showDateRangePickerMaterial(
+    final picked = await mui.showDateRangePicker(
       context: context,
       firstDate: firstDate,
       lastDate: lastDate,
       initialDateRange: initialDateRange == null
           ? null
-          : DateTimeRange(
+          : mui.DateTimeRange(
               start: initialDateRange.start,
               end: initialDateRange.end,
             ),
@@ -40,18 +41,4 @@ abstract final class BerryDialog {
     if (picked == null) return null;
     return BerryDateRange(start: picked.start, end: picked.end);
   }
-}
-
-Future<DateTimeRange?> showDateRangePickerMaterial({
-  required BuildContext context,
-  required DateTime firstDate,
-  required DateTime lastDate,
-  DateTimeRange? initialDateRange,
-}) {
-  return showDateRangePicker(
-    context: context,
-    firstDate: firstDate,
-    lastDate: lastDate,
-    initialDateRange: initialDateRange,
-  );
 }

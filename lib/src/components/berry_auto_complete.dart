@@ -35,6 +35,7 @@ class BerryAutoComplete<T extends Object> extends StatefulWidget {
 class _BerryAutoCompleteState<T extends Object>
     extends State<BerryAutoComplete<T>> {
   FocusNode? _internalFocusNode;
+  TextEditingController? _internalController;
 
   FocusNode? get _effectiveFocusNode {
     if (widget.focusNode != null) return widget.focusNode;
@@ -44,9 +45,31 @@ class _BerryAutoCompleteState<T extends Object>
     return null;
   }
 
+  TextEditingController? get _effectiveController {
+    if (widget.controller != null) return widget.controller;
+    if (widget.focusNode != null) {
+      return _internalController ??= TextEditingController();
+    }
+    return null;
+  }
+
+  @override
+  void didUpdateWidget(covariant BerryAutoComplete<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.focusNode != null || widget.controller == null) {
+      _internalFocusNode?.dispose();
+      _internalFocusNode = null;
+    }
+    if (widget.controller != null || widget.focusNode == null) {
+      _internalController?.dispose();
+      _internalController = null;
+    }
+  }
+
   @override
   void dispose() {
     _internalFocusNode?.dispose();
+    _internalController?.dispose();
     super.dispose();
   }
 
@@ -55,8 +78,10 @@ class _BerryAutoCompleteState<T extends Object>
     final colors = context.colors;
 
     return Autocomplete<T>(
-      textEditingController: widget.controller,
+      textEditingController: _effectiveController,
       focusNode: _effectiveFocusNode,
+      displayStringForOption:
+          widget.optionDisplayBuilder ?? RawAutocomplete.defaultStringForOption,
       optionsBuilder: widget.optionsBuilder,
       optionsViewBuilder: (context, onSelected, options) {
         final values = options.toList();

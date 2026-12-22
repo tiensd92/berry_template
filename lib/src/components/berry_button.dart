@@ -169,8 +169,13 @@ class BerryButton extends StatelessWidget {
       BerryButtonVariant.soft => resolvedColor.withValues(alpha: 0.14),
     };
 
+    final Color filledFg =
+        ThemeData.estimateBrightnessForColor(resolvedColor) == Brightness.light
+        ? BerryPalette.slate900
+        : whiteColor;
+
     final Color fgColor = switch (variant) {
-      BerryButtonVariant.filled => whiteColor,
+      BerryButtonVariant.filled => filledFg,
       BerryButtonVariant.outlined => resolvedColor,
       BerryButtonVariant.text => resolvedColor,
       BerryButtonVariant.soft => resolvedColor,
@@ -187,7 +192,7 @@ class BerryButton extends StatelessWidget {
     };
 
     final overlayColor = variant == BerryButtonVariant.filled
-        ? whiteColor.withValues(alpha: 0.15)
+        ? filledFg.withValues(alpha: 0.15)
         : resolvedColor.withValues(alpha: 0.15);
 
     Widget labelWidget;
@@ -240,6 +245,19 @@ class BerryButton extends StatelessWidget {
 
     final effectiveOnPressed = isLoading ? null : onPressed;
 
+    final Color resolvedDisabledBg = disableColor != null
+        ? context.findColor(disableColor!)
+        : switch (variant) {
+            BerryButtonVariant.filled => bgColor.withValues(
+              alpha: isLoading ? 0.7 : 0.45,
+            ),
+            BerryButtonVariant.soft => bgColor.withValues(
+              alpha: isLoading ? 0.7 : 0.45,
+            ),
+            BerryButtonVariant.outlined => Colors.transparent,
+            BerryButtonVariant.text => Colors.transparent,
+          };
+
     return ElevatedButton(
       onPressed: effectiveOnPressed,
       style: ElevatedButton.styleFrom(
@@ -249,10 +267,8 @@ class BerryButton extends StatelessWidget {
         shadowColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         overlayColor: overlayColor,
-        disabledBackgroundColor: disableColor != null
-            ? context.findColor(disableColor!)
-            : (isLoading ? bgColor.withValues(alpha: 0.7) : Colors.transparent),
-        disabledForegroundColor: fgColor.withValues(alpha: 0.6),
+        disabledBackgroundColor: resolvedDisabledBg,
+        disabledForegroundColor: fgColor.withValues(alpha: 0.7),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           side: side,

@@ -101,7 +101,9 @@ class BerryAlert extends StatelessWidget {
     };
 
     final Color fg = variant == BerryAlertVariant.filled
-        ? colors.onPrimary
+        ? (ThemeData.estimateBrightnessForColor(accentFg) == Brightness.light
+              ? BerryPalette.slate900
+              : colors.onPrimary)
         : accentFg;
 
     final content = Container(

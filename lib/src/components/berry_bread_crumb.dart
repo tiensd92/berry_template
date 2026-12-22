@@ -131,7 +131,10 @@ class BerryBreadCrumb extends StatelessWidget {
       for (final label in labels) ...[
         if (labels.indexOf(label) > 0)
           Assets.icons.breadcrumbSeparator.svg(
-            color: context.findColor(.textSecondary),
+            colorFilter: ColorFilter.mode(
+              context.findColor(.textSecondary),
+              BlendMode.srcIn,
+            ),
           ),
         label,
       ],

@@ -34,15 +34,19 @@ class BerryCard extends StatelessWidget {
       content = Padding(padding: padding!, child: content);
     }
 
-    return Container(
-      margin: margin,
+    final card = Material(
+      color: resolvedColor,
+      surfaceTintColor: Colors.transparent,
       clipBehavior: clipBehavior,
-      decoration: BoxDecoration(
-        color: resolvedColor,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(borderRadius),
-        border: showBorder ? Border.all(color: colors.border, width: 1) : null,
+        side: showBorder
+            ? BorderSide(color: colors.border, width: 1)
+            : BorderSide.none,
       ),
       child: content,
     );
+
+    return margin != null ? Padding(padding: margin!, child: card) : card;
   }
 }

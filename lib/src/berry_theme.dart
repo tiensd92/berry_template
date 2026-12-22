@@ -32,7 +32,11 @@ class BerryTheme {
       surfaceContainerHighest: colors.elevatedBg,
       onSurfaceVariant: colors.textSecondary,
       error: colors.errorFg,
-      onError: colors.onPrimary,
+      onError:
+          ThemeData.estimateBrightnessForColor(colors.errorFg) ==
+              Brightness.light
+          ? BerryPalette.slate900
+          : colors.onPrimary,
       errorContainer: colors.errorBg,
       onErrorContainer: colors.errorFg,
       outline: colors.border,

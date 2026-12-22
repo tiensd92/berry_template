@@ -51,10 +51,16 @@ class BerryNavigation<T> extends StatelessWidget {
             BerryNavigationItem(
               onChange: onLogout,
               icon: Assets.icons.logout.svg(
-                color: context.findColor(.textPrimary),
+                colorFilter: ColorFilter.mode(
+                  context.findColor(.textPrimary),
+                  BlendMode.srcIn,
+                ),
               ),
               activeIcon: Assets.icons.logout.svg(
-                color: context.findColor(.deepPurple500),
+                colorFilter: ColorFilter.mode(
+                  context.findColor(.deepPurple500),
+                  BlendMode.srcIn,
+                ),
               ),
               label: 'Logout',
             ),

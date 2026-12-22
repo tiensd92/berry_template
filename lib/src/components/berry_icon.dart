@@ -138,9 +138,10 @@ class BerryIcon extends StatelessWidget {
     }
 
     if (_svgAsset != null) {
-      final filter = resolvedColor == null
+      final effectiveColor = resolvedColor ?? IconTheme.of(context).color;
+      final filter = effectiveColor == null
           ? null
-          : ColorFilter.mode(resolvedColor, BlendMode.srcIn);
+          : ColorFilter.mode(effectiveColor, BlendMode.srcIn);
       final svg = switch (_svgAsset) {
         _BerrySvgAsset.search => Assets.icons.search.svg(colorFilter: filter),
         _BerrySvgAsset.arrowDown => Assets.icons.arrowDown.svg(

@@ -58,13 +58,9 @@ class BerryAlertDialog<T> extends StatelessWidget {
             ),
           ),
           BerryButton.filled(
-            backgroundColor: confirmColor,
+            color: confirmColor,
             onPressed: () => Navigator.of(context).pop(true),
-            child: BerryText(
-              clearAction ?? 'Clear',
-              color: .white,
-              style: BerryTextStyles.bodyMdMedium(),
-            ),
+            text: clearAction ?? 'Clear',
           ),
         ],
       ),
