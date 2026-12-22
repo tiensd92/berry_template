@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 
 class BerryIcon extends StatelessWidget {
   final Widget icon;

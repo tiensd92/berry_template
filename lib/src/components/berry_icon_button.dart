@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../berry_theme.dart';
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 
 class BerryIconButton extends StatelessWidget {
   final VoidCallback? onPressed;

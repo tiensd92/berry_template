@@ -14,6 +14,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart' as _svg;
 import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
+class $AssetsFontsGen {
+  const $AssetsFontsGen();
+
+  /// Directory path: assets/fonts/roboto
+  $AssetsFontsRobotoGen get roboto => const $AssetsFontsRobotoGen();
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -146,6 +153,104 @@ class $AssetsImagesGen {
   ];
 }
 
+class $AssetsFontsRobotoGen {
+  const $AssetsFontsRobotoGen();
+
+  /// File path: assets/fonts/roboto/Roboto-Black.ttf
+  String get robotoBlack =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Black.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-BlackItalic.ttf
+  String get robotoBlackItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-BlackItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-Bold.ttf
+  String get robotoBold =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Bold.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-BoldItalic.ttf
+  String get robotoBoldItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-BoldItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-ExtraBold.ttf
+  String get robotoExtraBold =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-ExtraBold.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-ExtraBoldItalic.ttf
+  String get robotoExtraBoldItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-ExtraBoldItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-ExtraLight.ttf
+  String get robotoExtraLight =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-ExtraLight.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-ExtraLightItalic.ttf
+  String get robotoExtraLightItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-ExtraLightItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-Italic.ttf
+  String get robotoItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Italic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-Light.ttf
+  String get robotoLight =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Light.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-LightItalic.ttf
+  String get robotoLightItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-LightItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-Medium.ttf
+  String get robotoMedium =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Medium.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-MediumItalic.ttf
+  String get robotoMediumItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-MediumItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-Regular.ttf
+  String get robotoRegular =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Regular.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-SemiBold.ttf
+  String get robotoSemiBold =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-SemiBold.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-SemiBoldItalic.ttf
+  String get robotoSemiBoldItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-SemiBoldItalic.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-Thin.ttf
+  String get robotoThin =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-Thin.ttf';
+
+  /// File path: assets/fonts/roboto/Roboto-ThinItalic.ttf
+  String get robotoThinItalic =>
+      'packages/berry_template/assets/fonts/roboto/Roboto-ThinItalic.ttf';
+
+  /// List of all assets
+  List<String> get values => [
+    robotoBlack,
+    robotoBlackItalic,
+    robotoBold,
+    robotoBoldItalic,
+    robotoExtraBold,
+    robotoExtraBoldItalic,
+    robotoExtraLight,
+    robotoExtraLightItalic,
+    robotoItalic,
+    robotoLight,
+    robotoLightItalic,
+    robotoMedium,
+    robotoMediumItalic,
+    robotoRegular,
+    robotoSemiBold,
+    robotoSemiBoldItalic,
+    robotoThin,
+    robotoThinItalic,
+  ];
+}
+
 class $AssetsIconsDarkGen {
   const $AssetsIconsDarkGen();
 
@@ -171,6 +276,7 @@ class $AssetsIconsLightGen {
 abstract final class Assets {
   static const String package = 'berry_template';
 
+  static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 }

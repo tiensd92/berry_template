@@ -1,7 +1,7 @@
 import '../../berry_template.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 
 class BerryMainLayout extends StatefulWidget {
   final Widget sideBar;

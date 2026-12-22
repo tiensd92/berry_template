@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../berry_theme.dart';
-import '../../resoures/resources.dart';
+import '../../resources/resources.dart';
 import 'berry_navigation_item.dart';
 
 class BerryNavigation<T> extends StatelessWidget {
