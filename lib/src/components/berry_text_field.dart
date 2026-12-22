@@ -15,6 +15,9 @@ class BerryTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
   final void Function(String)? onFieldSubmitted;
+  final String? errorText;
+  final String? helperText;
+  final TextInputAction? textInputAction;
 
   const BerryTextField({
     super.key,
@@ -30,6 +33,9 @@ class BerryTextField extends StatelessWidget {
     this.onChanged,
     this.focusNode,
     this.onFieldSubmitted,
+    this.errorText,
+    this.helperText,
+    this.textInputAction,
   });
 
   InputBorder? _getBorder(Color? color) => OutlineInputBorder(
@@ -49,22 +55,25 @@ class BerryTextField extends StatelessWidget {
       keyboardType: keyboardType,
       focusNode: focusNode,
       onFieldSubmitted: onFieldSubmitted,
+      textInputAction: textInputAction,
       textAlignVertical: label == null
           ? TextAlignVertical.center
           : TextAlignVertical.bottom,
       style: Theme.of(
         context,
-      ).textTheme.bodyMdMedium?.copyWith(color: colors?.textHeading),
+      ).textTheme.bodyMdMedium.copyWith(color: colors.textHeading),
       decoration: (const InputDecoration())
           .applyDefaults(Theme.of(context).inputDecorationTheme)
           .copyWith(
             hintText: hintText,
+            errorText: errorText,
+            helperText: helperText,
             hintStyle: Theme.of(
               context,
-            ).textTheme.bodySmall?.copyWith(color: colors?.textCaption),
+            ).textTheme.bodySmall?.copyWith(color: colors.textCaption),
             labelStyle: Theme.of(
               context,
-            ).textTheme.captionMedium?.copyWith(color: colors?.textSecondary),
+            ).textTheme.captionMedium.copyWith(color: colors.textSecondary),
             floatingLabelBehavior: FloatingLabelBehavior.always,
             suffixIcon: suffixIcon == null
                 ? null
@@ -84,12 +93,12 @@ class BerryTextField extends StatelessWidget {
               bottom: 14,
               top: label == null ? 14 : 34,
             ),
-            border: _getBorder(context.colors?.border),
-            errorBorder: _getBorder(context.colors?.border),
-            enabledBorder: _getBorder(context.colors?.border),
-            focusedBorder: _getBorder(BerryColors.primary500),
-            disabledBorder: _getBorder(context.colors?.border),
-            focusedErrorBorder: _getBorder(BerryColors.primary500),
+            border: _getBorder(colors.border),
+            errorBorder: _getBorder(colors.errorFg),
+            enabledBorder: _getBorder(colors.border),
+            focusedBorder: _getBorder(colors.primary),
+            disabledBorder: _getBorder(colors.border),
+            focusedErrorBorder: _getBorder(colors.errorFg),
           ),
     );
 
@@ -107,7 +116,7 @@ class BerryTextField extends StatelessWidget {
             label!,
             style: Theme.of(
               context,
-            ).textTheme.captionMedium?.copyWith(color: colors?.textSecondary),
+            ).textTheme.captionMedium.copyWith(color: colors.textSecondary),
           ),
         ),
       ],

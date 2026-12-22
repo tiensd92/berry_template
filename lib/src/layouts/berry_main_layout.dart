@@ -1,7 +1,7 @@
 import '../../berry_template.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 
 class BerryMainLayout extends StatefulWidget {
   final Widget sideBar;
@@ -69,7 +69,7 @@ class _BerryMainLayoutState extends State<BerryMainLayout> {
                         iconSize: 16,
                         style: IconButton.styleFrom(
                           padding: EdgeInsets.all(8),
-                          backgroundColor: colors?.secondry50,
+                          backgroundColor: colors.secondaryLight,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -100,12 +100,12 @@ class _BerryMainLayoutState extends State<BerryMainLayout> {
 
   Widget _buildBody(BuildContext context, ScrollController? scrollController) {
     return Container(
-      color: context.colors?.bgFrameBG,
+      color: context.colors.shellBg,
       child: Container(
         alignment: Alignment.topCenter,
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: context.colors?.bgBackground,
+          color: context.colors.canvasBg,
           borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
         ),
         child: ScrollConfiguration(

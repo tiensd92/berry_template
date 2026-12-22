@@ -33,10 +33,9 @@ class BerryThreeColumnLayout extends StatelessWidget {
             spacing: _spacing,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            children:
-                items
-                    .map((e) => SizedBox(width: double.infinity, child: e))
-                    .toList(),
+            children: items
+                .map((e) => SizedBox(width: double.infinity, child: e))
+                .toList(),
           );
         }
 
@@ -78,7 +77,9 @@ class BerryThreeColumnLayout extends StatelessWidget {
                   spacing: _spacing,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: SizedBox(width: double.infinity, child: first)),
+                    Expanded(
+                      child: SizedBox(width: double.infinity, child: first),
+                    ),
                     Expanded(
                       child: second != null
                           ? SizedBox(width: double.infinity, child: second)

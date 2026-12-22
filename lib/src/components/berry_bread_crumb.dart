@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../berry_theme.dart';
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 import '../utils/utils.dart';
 import 'berry_icon_button.dart';
 import 'berry_text.dart';
@@ -49,11 +49,11 @@ class BerryBreadCrumb extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: context.colors?.bgCardBG,
+        color: context.colors.cardBg,
         borderRadius: BorderRadius.circular(12),
       ),
       padding: EdgeInsets.symmetric(vertical: 10.5, horizontal: 16),
-      child: context.isMobileScr
+      child: context.isMobile
           ? Column(
               crossAxisAlignment: .end,
               children: [
@@ -131,7 +131,10 @@ class BerryBreadCrumb extends StatelessWidget {
       for (final label in labels) ...[
         if (labels.indexOf(label) > 0)
           Assets.icons.breadcrumbSeparator.svg(
-            color: context.findColor(.textSecondary),
+            colorFilter: ColorFilter.mode(
+              context.findColor(.textSecondary),
+              BlendMode.srcIn,
+            ),
           ),
         label,
       ],

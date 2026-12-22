@@ -34,7 +34,7 @@ class _BerryPasswordFieldState extends State<BerryPasswordField> {
       suffixIcon: IconButton(
         icon: Icon(
           _obscureText ? Icons.visibility_off : Icons.visibility,
-          color: colors?.textSecondary,
+          color: colors.textSecondary,
           size: 20,
         ),
         onPressed: () {

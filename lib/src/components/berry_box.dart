@@ -12,9 +12,9 @@ class BerryBox extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: context.colors?.bgTextboxBG,
+        color: context.colors.inputBg,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: context.colors?.border ?? Colors.transparent),
+        border: Border.all(color: context.colors.border),
       ),
       child: child,
     );

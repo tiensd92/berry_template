@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../berry_theme.dart';
-import '../../resoures/resources.dart';
+import '../../resources/resources.dart';
 
 class BerryNavigationItem extends StatefulWidget {
   final Widget? icon;
@@ -57,8 +57,8 @@ class _BerryNavigationItemState extends State<BerryNavigationItem> {
                 fontSize: 14,
                 lineHeight: 20,
                 color: isHighlighted
-                    ? context.colors?.secondary600
-                    : context.colors?.textPrimary,
+                    ? context.colors.secondaryAccent
+                    : context.colors.textPrimary,
               ),
             ),
           ),
@@ -66,7 +66,7 @@ class _BerryNavigationItemState extends State<BerryNavigationItem> {
             RotatedBox(
               quarterTurns: widget.isActivated ? 0 : 2,
               child: AssetsExt.chevronRight(
-                MediaQuery.of(context).platformBrightness,
+                Theme.of(context).brightness,
               ).svg(width: 24, height: 24),
             ),
         ],
@@ -90,7 +90,7 @@ class _BerryNavigationItemState extends State<BerryNavigationItem> {
             child: Container(
               decoration: isHighlighted
                   ? BoxDecoration(
-                      color: context.colors?.secondry50,
+                      color: context.colors.secondaryLight,
                       borderRadius: BorderRadius.circular(12),
                     )
                   : null,

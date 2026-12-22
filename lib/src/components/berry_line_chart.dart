@@ -67,7 +67,7 @@ class BerryLineChart extends StatelessWidget {
 
       return Padding(
         padding: const EdgeInsets.only(bottom: 20),
-        child: context.isMobileScr
+        child: context.isMobile
             ? Column(
                 spacing: 6,
                 crossAxisAlignment: .end,
@@ -122,13 +122,13 @@ class BerryLineChart extends StatelessWidget {
               if (showLine)
                 HorizontalLine(
                   y: 0,
-                  color: context.colors?.border,
+                  color: context.colors.border,
                   strokeWidth: 1,
                 ),
               if (showLine)
                 HorizontalLine(
                   y: maxY,
-                  color: context.colors?.border,
+                  color: context.colors.border,
                   strokeWidth: 1,
                 ),
             ],
@@ -138,7 +138,7 @@ class BerryLineChart extends StatelessWidget {
             drawVerticalLine: false,
             horizontalInterval: intervalY,
             getDrawingHorizontalLine: (value) =>
-                FlLine(color: context.colors?.border, strokeWidth: 1),
+                FlLine(color: context.colors.border, strokeWidth: 1),
           ),
           titlesData: FlTitlesData(
             topTitles: const AxisTitles(
@@ -155,7 +155,7 @@ class BerryLineChart extends StatelessWidget {
                 getTitlesWidget: (value, meta) {
                   return BerryText.regularH6(
                     leftTitleBuilder?.call(value) ?? '',
-                    color: .grey600,
+                    color: .textCaption,
                   );
                 },
               ),
@@ -170,7 +170,7 @@ class BerryLineChart extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 20),
                     child: BerryText.regularH6(
                       bottomTitleBuilder?.call(value) ?? '',
-                      color: .grey600,
+                      color: .textCaption,
                     ),
                   );
                 },
@@ -187,7 +187,7 @@ class BerryLineChart extends StatelessWidget {
                       FlLine(
                         color: context
                             .findColor(lineColor)
-                            ?.withValues(alpha: 0.5),
+                            .withValues(alpha: 0.5),
                         strokeWidth: 2,
                         dashArray: [4, 4],
                       ),
@@ -196,7 +196,7 @@ class BerryLineChart extends StatelessWidget {
                         getDotPainter: (spot, percent, barData, index) =>
                             FlDotCirclePainter(
                               radius: spot.y > 0 ? 5 : 0,
-                              color: context.findColor(lineColor)!,
+                              color: context.findColor(lineColor),
                               strokeWidth: spot.y > 0 ? 2 : 0,
                               strokeColor: Colors.white,
                             ),
@@ -205,16 +205,13 @@ class BerryLineChart extends StatelessWidget {
                   }).toList();
                 },
             touchTooltipData: LineTouchTooltipData(
-              getTooltipColor: (spot) =>
-                  context.colors?.bgTextboxBG ?? Colors.transparent,
+              getTooltipColor: (spot) => context.colors.inputBg,
               tooltipBorderRadius: BorderRadius.circular(8),
               tooltipPadding: const EdgeInsets.symmetric(
                 horizontal: 12,
                 vertical: 8,
               ),
-              tooltipBorder: BorderSide(
-                color: context.colors?.border ?? Colors.transparent,
-              ),
+              tooltipBorder: BorderSide(color: context.colors.border),
               getTooltipItems: (touchedSpots) {
                 return touchedSpots.map((spot) {
                   final index = spot.x.toInt();
@@ -229,9 +226,8 @@ class BerryLineChart extends StatelessWidget {
                   return LineTooltipItem(
                     '$firstItem\n',
                     BerryTextStyles.regularH5(
-                          color: context.colors?.textSecondary,
-                        ) ??
-                        TextStyle(),
+                      color: context.colors.textSecondary,
+                    ),
                     children: items
                         .sublist(1)
                         .map((t) => TextSpan(text: t))
@@ -256,15 +252,15 @@ class BerryLineChart extends StatelessWidget {
                       radius: spot.y > 0 ? 4 : 0,
                       color: Colors.white,
                       strokeWidth: spot.y > 0 ? 2.5 : 0,
-                      strokeColor: context.findColor(lineColor)!,
+                      strokeColor: context.findColor(lineColor),
                     ),
               ),
               belowBarData: BarAreaData(
                 show: true,
                 gradient: LinearGradient(
                   colors: [
-                    context.findColor(lineColor)!.withValues(alpha: 0.40),
-                    context.findColor(lineColor)!.withValues(alpha: 0.35),
+                    context.findColor(lineColor).withValues(alpha: 0.40),
+                    context.findColor(lineColor).withValues(alpha: 0.35),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,

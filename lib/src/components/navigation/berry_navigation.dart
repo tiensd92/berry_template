@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../berry_theme.dart';
-import '../../resoures/resources.dart';
+import '../../resources/resources.dart';
 import 'berry_navigation_item.dart';
 
 class BerryNavigation<T> extends StatelessWidget {
@@ -23,7 +23,7 @@ class BerryNavigation<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: context.colors?.bgFrameBG,
+      color: context.colors.shellBg,
       alignment: Alignment.topCenter,
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 7),
       child: Column(
@@ -51,10 +51,16 @@ class BerryNavigation<T> extends StatelessWidget {
             BerryNavigationItem(
               onChange: onLogout,
               icon: Assets.icons.logout.svg(
-                color: context.findColor(.textPrimary),
+                colorFilter: ColorFilter.mode(
+                  context.findColor(.textPrimary),
+                  BlendMode.srcIn,
+                ),
               ),
               activeIcon: Assets.icons.logout.svg(
-                color: context.findColor(.deepPurple500),
+                colorFilter: ColorFilter.mode(
+                  context.findColor(.deepPurple500),
+                  BlendMode.srcIn,
+                ),
               ),
               label: 'Logout',
             ),

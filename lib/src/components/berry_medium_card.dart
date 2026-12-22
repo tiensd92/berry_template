@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../berry_theme.dart';
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 import 'berry_icon_button.dart';
 import 'berry_text.dart';
 
@@ -57,7 +57,7 @@ class BerryMediumCard extends StatelessWidget {
                   spacing: 6,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    BerryText.h1Bold(content ?? '', color: .white0),
+                    BerryText.h1Bold(content ?? '', color: .white),
                     ?nextIcon,
                   ],
                 ),
@@ -117,7 +117,7 @@ class BerryMediumCard extends StatelessWidget {
       background: Assets.images.bgMediumCardBlue.svg(fit: .cover),
       label: label,
       bgColorIcon: .blue800,
-      contentColor: .white0,
+      contentColor: .white,
       actions: actions,
       nextIcon: onNext == null
           ? null

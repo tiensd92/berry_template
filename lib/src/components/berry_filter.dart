@@ -33,7 +33,7 @@ class BerryFilter<T> extends StatelessWidget {
               padding: EdgeInsets.zero,
               value: filter,
               child: Container(
-                color: context.colors?.bgTextboxBG,
+                color: context.colors.inputBg,
                 padding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
                 child: Row(
                   children: [

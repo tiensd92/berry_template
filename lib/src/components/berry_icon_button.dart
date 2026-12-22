@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../berry_theme.dart';
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 
 class BerryIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -10,6 +10,7 @@ class BerryIconButton extends StatelessWidget {
   final double size;
   final BerryColor? backgroundColor;
   final BerryColor? focusColor;
+  final String? tooltip;
 
   const BerryIconButton({
     super.key,
@@ -19,11 +20,12 @@ class BerryIconButton extends StatelessWidget {
     this.size = 32,
     this.focusColor,
     this.backgroundColor,
+    this.tooltip,
   });
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
+    final button = IconButton(
       onPressed: onPressed,
       constraints: BoxConstraints(maxHeight: size, maxWidth: size),
       icon: Center(
@@ -33,13 +35,13 @@ class BerryIconButton extends StatelessWidget {
       iconSize: size,
       focusColor: focusColor == null
           ? null
-          : context.findColor(focusColor!)?.withValues(alpha: .2),
+          : context.findColor(focusColor!).withValues(alpha: .2),
       hoverColor: focusColor == null
           ? null
-          : context.findColor(focusColor!)?.withValues(alpha: .2),
+          : context.findColor(focusColor!).withValues(alpha: .2),
       splashColor: focusColor == null
           ? null
-          : context.findColor(focusColor!)?.withValues(alpha: .2),
+          : context.findColor(focusColor!).withValues(alpha: .2),
       style: backgroundColor == null
           ? null
           : ButtonStyle(
@@ -49,6 +51,12 @@ class BerryIconButton extends StatelessWidget {
               ),
             ),
     );
+
+    if (tooltip != null && tooltip!.isNotEmpty) {
+      return Tooltip(message: tooltip!, child: button);
+    }
+
+    return button;
   }
 
   factory BerryIconButton.add({
@@ -76,7 +84,7 @@ class BerryIconButton extends StatelessWidget {
       key: key,
       iconSize: iconSize,
       size: size,
-      backgroundColor: .primary500,
+      backgroundColor: .primary,
     );
   }
 
@@ -88,7 +96,11 @@ class BerryIconButton extends StatelessWidget {
     BuildContext? context,
   }) {
     return BerryIconButton(
-      icon: Assets.icons.filter.svg(color: context?.colors?.textCaption),
+      icon: Assets.icons.filter.svg(
+        colorFilter: context == null
+            ? null
+            : ColorFilter.mode(context.colors.textCaption, BlendMode.srcIn),
+      ),
       onPressed: onPressed,
       key: key,
       iconSize: iconSize,
@@ -104,11 +116,13 @@ class BerryIconButton extends StatelessWidget {
   }) {
     return BerryIconButton(
       key: key,
-      icon: Assets.icons.edit.svg(color: Colors.white),
+      icon: Assets.icons.edit.svg(
+        colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+      ),
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      backgroundColor: .primary500,
+      backgroundColor: .primary,
     );
   }
 
@@ -124,7 +138,7 @@ class BerryIconButton extends StatelessWidget {
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary500,
+      focusColor: .secondary,
     );
   }
 
@@ -140,7 +154,7 @@ class BerryIconButton extends StatelessWidget {
       icon: Assets.icons.delete.svg(),
       iconSize: iconSize,
       size: size,
-      focusColor: .danger300,
+      focusColor: .errorFg,
     );
   }
 
@@ -156,7 +170,7 @@ class BerryIconButton extends StatelessWidget {
       icon: Assets.icons.view.svg(),
       iconSize: iconSize,
       size: size,
-      focusColor: .primary500,
+      focusColor: .primary,
     );
   }
 
@@ -172,7 +186,7 @@ class BerryIconButton extends StatelessWidget {
       icon: Assets.icons.home.svg(),
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary600,
+      focusColor: .secondaryAccent,
     );
   }
 
@@ -185,7 +199,12 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.arrowRight.svg(color: BerryColors.deepPurple600),
+      icon: Assets.icons.arrowRight.svg(
+        colorFilter: const ColorFilter.mode(
+          BerryPalette.deepPurple600,
+          BlendMode.srcIn,
+        ),
+      ),
       iconSize: iconSize,
       size: size,
       backgroundColor: .deepPurple200,
@@ -202,7 +221,12 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.arrowRight.svg(color: BerryColors.blue600),
+      icon: Assets.icons.arrowRight.svg(
+        colorFilter: const ColorFilter.mode(
+          BerryPalette.blue600,
+          BlendMode.srcIn,
+        ),
+      ),
       iconSize: iconSize,
       size: size,
       backgroundColor: .blue200,
@@ -219,11 +243,18 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.arrowRight.svg(color: BerryColors.light800),
+      icon: Builder(
+        builder: (context) => Assets.icons.arrowRight.svg(
+          colorFilter: ColorFilter.mode(
+            context.colors.textHeading,
+            BlendMode.srcIn,
+          ),
+        ),
+      ),
       iconSize: iconSize,
       size: size,
-      backgroundColor: .grey100,
-      focusColor: .grey100,
+      backgroundColor: .neutralBg,
+      focusColor: .neutralBg,
     );
   }
 
@@ -236,7 +267,14 @@ class BerryIconButton extends StatelessWidget {
     return BerryIconButton(
       key: key,
       onPressed: onPressed,
-      icon: Assets.icons.down.svg(color: BerryColors.light500),
+      icon: Builder(
+        builder: (context) => Assets.icons.down.svg(
+          colorFilter: ColorFilter.mode(
+            context.colors.textSecondary,
+            BlendMode.srcIn,
+          ),
+        ),
+      ),
       iconSize: iconSize,
       size: size,
     );
@@ -251,11 +289,15 @@ class BerryIconButton extends StatelessWidget {
   }) {
     return BerryIconButton(
       key: key,
-      icon: Assets.icons.close.svg(color: color),
+      icon: Assets.icons.close.svg(
+        colorFilter: color == null
+            ? null
+            : ColorFilter.mode(color, BlendMode.srcIn),
+      ),
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary500,
+      focusColor: .secondary,
     );
   }
 
@@ -268,11 +310,15 @@ class BerryIconButton extends StatelessWidget {
   }) {
     return BerryIconButton(
       key: key,
-      icon: Icon(Icons.list_alt, size: iconSize, color: BerryColors.primary500),
+      icon: Icon(
+        Icons.list_alt,
+        size: iconSize,
+        color: color ?? BerryPalette.blue500,
+      ),
       onPressed: onPressed,
       iconSize: iconSize,
       size: size,
-      focusColor: .secondary500,
+      focusColor: .secondary,
     );
   }
 }

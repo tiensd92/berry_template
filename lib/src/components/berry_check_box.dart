@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../berry_theme.dart';
-import '../resoures/resources.dart';
+import '../resources/resources.dart';
 import 'berry_text.dart';
 
 class BerryCheckBox extends StatelessWidget {
@@ -29,7 +29,7 @@ class BerryCheckBox extends StatelessWidget {
             height: 25,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: context.findColor(.blue50),
+              color: context.findColor(.primaryLight),
               borderRadius: BorderRadius.circular(6),
             ),
             child: value ? Assets.icons.checked.svg() : null,

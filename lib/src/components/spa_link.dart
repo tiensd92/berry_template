@@ -2,10 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/link.dart';
 
-typedef SpaLinkWidgetBuilder = Widget Function(
-  BuildContext context,
-  VoidCallback? followLink,
-);
+typedef SpaLinkWidgetBuilder =
+    Widget Function(BuildContext context, VoidCallback? followLink);
 
 class SpaLink extends StatelessWidget {
   /// Path nội bộ, ví dụ: '/manga', '/author/1'
